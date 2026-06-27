@@ -1460,52 +1460,54 @@
       const band = document.getElementById('formula-band').value;
       const b    = BENCHMARKS[band];
 
+      const fr = (lo, hi, suffix = '') => lo === hi ? `${lo}${suffix}` : `${lo}–${hi}${suffix}`;
+
       const stats = [
         {
           label: 'Greens in Regulation',
-          range: `${b.girFloor}–${b.girCeil} greens`,
+          range: `${fr(b.girFloor, b.girCeil)} greens`,
           dir: 'Higher is better',
           icon: '⛳',
           note: 'Greens reached in the regulation number of shots (par − 2)',
         },
         {
           label: 'Pars or Better',
-          range: `${b.pobFloor}–${b.pobCeil} holes`,
+          range: `${fr(b.pobFloor, b.pobCeil)} holes`,
           dir: 'Higher is better',
           icon: '✅',
           note: 'Holes scored at par, birdie, or eagle',
         },
         {
           label: 'Double Bogeys or Worse',
-          range: `${b.blowupFloor}–${b.blowupCeil} holes`,
+          range: `${fr(b.blowupFloor, b.blowupCeil)} holes`,
           dir: 'Lower is better',
           icon: '💥',
           note: 'Holes with a score 2+ over par — the biggest score-killers',
         },
         {
           label: '3+ Putts',
-          range: `${b.threePuttFloor}–${b.threePuttCeil} per round`,
+          range: `${fr(b.threePuttFloor, b.threePuttCeil)} per round`,
           dir: 'Lower is better',
           icon: '🏌️',
           note: 'Holes where you needed 3 or more putts to finish',
         },
         {
           label: 'Total Putts',
-          range: `${b.puttsFloor}–${b.puttsCeil} per round`,
+          range: `${fr(b.puttsFloor, b.puttsCeil)} per round`,
           dir: 'Lower is better',
           icon: '🎯',
           note: 'Total putts for the full round',
         },
         {
           label: 'Fairways Hit %',
-          range: `${b.fairwayPctFloor}–${b.fairwayPctCeil}%`,
+          range: fr(b.fairwayPctFloor, b.fairwayPctCeil, '%'),
           dir: 'Higher is better',
           icon: '🌿',
           note: 'Percentage of driveable holes (par 4/5) where you hit the fairway',
         },
         {
           label: 'Up &amp; Down %',
-          range: `${b.udFloor}–${b.udCeil}%`,
+          range: fr(b.udFloor, b.udCeil, '%'),
           dir: 'Higher is better',
           icon: '🪄',
           note: 'Conversion rate when you miss the green — par or better from off the green',
