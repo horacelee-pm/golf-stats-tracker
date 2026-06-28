@@ -156,9 +156,9 @@
 
     <!-- Summary Banner -->
     <div style="background:#0f2044; padding:16px 16px 20px;">
-      <div style="max-width:36rem; margin:0 auto;">
+      <div style="max-width:36rem; margin:0 auto; padding:0 16px;">
         <p style="font-size:10px; font-weight:700; letter-spacing:.1em; color:rgba(255,255,255,.45); text-transform:uppercase; margin-bottom:10px;">Your Stats</p>
-        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;">
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
 
           <div style="background:rgba(255,255,255,.1); border-radius:14px; padding:10px 4px; text-align:center;">
             <div style="font-size:22px; font-weight:900; color:#fff; line-height:1;" id="stat-rounds">0</div>
@@ -167,7 +167,7 @@
 
           <div style="background:rgba(255,255,255,.1); border-radius:14px; padding:10px 4px; text-align:center;">
             <div style="font-size:22px; font-weight:900; color:#fff; line-height:1;" id="stat-avg-score">—</div>
-            <div style="font-size:10px; color:rgba(255,255,255,.6); margin-top:3px; font-weight:500;">Avg Score</div>
+            <div style="font-size:10px; color:rgba(255,255,255,.6); margin-top:3px; font-weight:500;" id="stat-avg-score-label">Avg Score</div>
           </div>
 
           <div style="background:rgba(255,255,255,.1); border-radius:14px; padding:10px 4px; text-align:center;">
@@ -180,15 +180,6 @@
             <div style="font-size:22px; font-weight:900; line-height:1;" id="stat-trend">—</div>
             <div style="font-size:10px; color:rgba(255,255,255,.6); margin-top:3px; font-weight:500; display:flex; align-items:center; justify-content:center; gap:3px;">
               Trend <span class="stat-info-icon" style="background:rgba(255,255,255,.2); color:rgba(255,255,255,.7);">?</span>
-            </div>
-            <div class="stat-tooltip"></div>
-          </div>
-
-          <!-- Hot Streak -->
-          <div style="background:rgba(255,255,255,.1); border-radius:14px; padding:10px 4px; text-align:center; position:relative;" class="stat-info-card" data-tooltip="Consecutive rounds where your score was at or under par + handicap (played to handicap or better).">
-            <div style="font-size:22px; font-weight:900; color:#fcd34d; line-height:1;" id="stat-streak">—</div>
-            <div style="font-size:10px; color:rgba(255,255,255,.6); margin-top:3px; font-weight:500; display:flex; align-items:center; justify-content:center; gap:3px;">
-              Streak <span class="stat-info-icon" style="background:rgba(255,255,255,.2); color:rgba(255,255,255,.7);">?</span>
             </div>
             <div class="stat-tooltip"></div>
           </div>
@@ -232,6 +223,9 @@
         <canvas id="trend-chart" height="200"></canvas>
         <div id="trend-empty" class="hidden text-center py-8 text-gray-400 text-sm">
           Add at least 2 rounds to see your trend
+        </div>
+        <div id="trend-nine-notice" class="hidden text-xs text-gray-400 text-center mt-2">
+          9-hole rounds excluded — switch to Perf Score to include them
         </div>
       </div>
 
@@ -1059,13 +1053,16 @@
 
       document.getElementById('stat-rounds').textContent = rounds.length;
 
-      const scoreRounds = sorted.filter(r => isFinite(r.score));
-      const perfRounds  = sorted.filter(r => isFinite(r.perfScore));
+      const scoreRounds    = sorted.filter(r => isFinite(r.score));
+      const perfRounds     = sorted.filter(r => isFinite(r.perfScore));
+      const has9HoleRounds = sorted.some(r => (r.holes || 18) === 9);
 
-      // Avg score / avg perf (all-time)
-      const avgScore = scoreRounds.length ? Math.round(scoreRounds.reduce((s, r) => s + r.score, 0) / scoreRounds.length) : '—';
-      const avgPerf  = perfRounds.length  ? Math.round(perfRounds.reduce((s,  r) => s + r.perfScore, 0) / perfRounds.length) : '—';
+      // Avg score: 18-hole rounds only (9-hole scores aren't comparable)
+      const score18Rounds = scoreRounds.filter(r => (r.holes || 18) === 18);
+      const avgScore = score18Rounds.length ? Math.round(score18Rounds.reduce((s, r) => s + r.score, 0) / score18Rounds.length) : '—';
+      const avgPerf  = perfRounds.length    ? Math.round(perfRounds.reduce((s, r) => s + r.perfScore, 0) / perfRounds.length) : '—';
       document.getElementById('stat-avg-score').textContent = avgScore;
+      document.getElementById('stat-avg-score-label').textContent = has9HoleRounds ? 'Avg Score (18)' : 'Avg Score';
       document.getElementById('stat-avg-perf').textContent  = avgPerf;
 
       // Recent trend: avg perf of last 3 vs prior 3
@@ -1091,18 +1088,7 @@
         trendEl.style.color = 'rgba(255,255,255,0.35)';
       }
 
-      // Hot streak: consecutive rounds where score ≤ par + handicap
-      const streakEl = document.getElementById('stat-streak');
-      let streak = 0;
-      for (const r of sorted) {
-        if (!isFinite(r.score) || !isFinite(r.handicap) || !isFinite(r.par)) break;
-        if (r.score <= r.par + r.handicap) streak++;
-        else break;
-      }
-      streakEl.textContent = streak > 0 ? streak + (streak === 1 ? ' rd' : ' rds') : '—';
-      streakEl.style.color = streak >= 3 ? '#fcd34d' : streak > 0 ? '#fde68a' : 'rgba(255,255,255,0.35)';
-
-      renderList(sorted);
+renderList(sorted);
       if (historyMode === 'trend') renderTrend();
     }
 
@@ -1219,8 +1205,9 @@
                   <span class="font-bold text-gray-800 truncate text-sm">${r.course}</span>
                   <span class="w-2.5 h-2.5 rounded-full flex-shrink-0 border border-gray-200"
                         style="background:${tc}" title="${r.tees} tees"></span>
+                  ${(r.holes||18)===9 ? `<span class="text-xs text-gray-500 bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded-full font-medium flex-shrink-0">Front 9</span>` : ''}
                 </div>
-                <div class="text-xs text-gray-400 mb-2">${formatDate(r.date)} &nbsp;·&nbsp; Hdcp ${r.handicap}${(r.holes||18)===9 ? ' &nbsp;·&nbsp; Front 9' : ''}</div>
+                <div class="text-xs text-gray-400 mb-2">${formatDate(r.date)} &nbsp;·&nbsp; Hdcp ${r.handicap}</div>
                 ${(function(){ const cb = getCategoryBadges(r); return cb ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">${cb}</div>` : ''; })()}
                 <div class="flex gap-3 flex-wrap">
                   ${r.gir !== null ? `<span class="text-xs text-gray-500">GIR <strong>${r.gir}</strong></span>` : ''}
@@ -1279,12 +1266,23 @@
 
       const isPerfMode = trendMetric === 'perf';
 
+      // In score mode, exclude 9-hole rounds (scores aren't comparable to 18-hole)
+      const plotRounds = isPerfMode ? sorted : sorted.filter(r => (r.holes || 18) === 18);
+      const has9Hole   = sorted.some(r => (r.holes || 18) === 9);
+      document.getElementById('trend-nine-notice').classList.toggle('hidden', isPerfMode || !has9Hole);
+
+      if (!isPerfMode && plotRounds.length < 2) {
+        canvas.style.display = 'none';
+        empty.classList.remove('hidden');
+        return;
+      }
+
       // ── Performance Score mode ──
-      const safePerfs   = sorted.map(r => isFinite(r.perfScore) ? r.perfScore : 0);
+      const safePerfs   = plotRounds.map(r => isFinite(r.perfScore) ? r.perfScore : 0);
       const perfFill    = safePerfs.map(s => scoreStyle(s).accent);
 
       // ── Round Score mode ──
-      const scoreVals   = sorted.map(r => isFinite(Number(r.score)) ? Number(r.score) : null);
+      const scoreVals   = plotRounds.map(r => isFinite(Number(r.score)) ? Number(r.score) : null);
       // Use the same perf-score color scheme for score mode points
       const scoreColor  = perfFill;
 
@@ -1298,7 +1296,7 @@
       trendChartInstance = new Chart(canvas, {
         type: 'line',
         data: {
-          labels: sorted.map(r => formatDate(r.date)),
+          labels: plotRounds.map(r => formatDate(r.date)),
           datasets: [{
             data: dataValues,
             borderColor: '#d1d5db',
@@ -1321,11 +1319,11 @@
               displayColors: false,
               callbacks: {
                 title: ctx => {
-                  const r = sorted[ctx[0].dataIndex];
+                  const r = plotRounds[ctx[0].dataIndex];
                   return `${r.course}  ·  ${formatDate(r.date)}`;
                 },
                 label: ctx => {
-                  const r = sorted[ctx.dataIndex];
+                  const r = plotRounds[ctx.dataIndex];
                   if (isPerfMode) {
                     const lines = [` Perf Score: ${ctx.raw}  —  ${scoreStyle(ctx.raw).label}`];
                     if (r.score != null) {
@@ -2905,7 +2903,7 @@
                 <div class="flex items-center gap-2 mb-1">
                   <span class="inline-block w-3 h-3 rounded-full flex-shrink-0" style="background:${tc}"></span>
                   <span class="font-bold text-gray-800 text-sm truncate">${escHtml(c.course)}</span>
-                  <span class="text-xs px-1.5 py-0.5 rounded-full font-semibold flex-shrink-0 ${isNine ? 'text-emerald-700 bg-emerald-50 border border-emerald-200' : 'text-gray-500 bg-gray-100 border border-gray-200'}">${isNine ? 'Front 9' : '18 holes'}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded-full font-semibold flex-shrink-0 text-gray-500 bg-gray-100 border border-gray-200">${isNine ? 'Front 9' : '18 holes'}</span>
                 </div>
                 ${c.city ? `<div class="text-xs text-gray-400 pl-5 -mt-0.5">${escHtml(c.city)}</div>` : ''}
                 <div class="text-xs text-gray-500 pl-5 mt-0.5">
