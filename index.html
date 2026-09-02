@@ -2720,13 +2720,15 @@ const DEMO_DATA = {
     // ============================================================
     // Tier thresholds calibrated so shooting handicap (delta=0) → 70 = "Solid"
     // Research: golfers shoot handicap only ~20-25% of rounds (USGA best-8-of-20 selection)
+    // Boundaries (90/75/60/45/30) and accent colors match the Score Reference legend
+    // shown in the Trend view — keep the two in sync.
     function scoreStyle(s) {
       if (s >= 90) return { label: 'Exceptional', color: '#14532d', accent: '#15803d', bg: '#dcfce7', border: '#86efac' };
-      if (s >= 75) return { label: 'Excellent',   color: '#166534', accent: '#16a34a', bg: '#f0fdf4', border: '#4ade80' };
-      if (s >= 65) return { label: 'Solid',       color: '#1e3a5f', accent: '#2563eb', bg: '#eff6ff', border: '#93c5fd' };
-      if (s >= 50) return { label: 'Average',     color: '#92400e', accent: '#d97706', bg: '#fffbeb', border: '#fcd34d' };
-      if (s >= 35) return { label: 'Below Avg',   color: '#9a3412', accent: '#ea580c', bg: '#fff7ed', border: '#fdba74' };
-      return               { label: 'Rough Day',  color: '#7f1d1d', accent: '#b91c1c', bg: '#fef2f2', border: '#fca5a5' };
+      if (s >= 75) return { label: 'Excellent',   color: '#166534', accent: '#22c55e', bg: '#f0fdf4', border: '#4ade80' };
+      if (s >= 60) return { label: 'Solid',       color: '#854d0e', accent: '#facc15', bg: '#fefce8', border: '#fde047' };
+      if (s >= 45) return { label: 'Average',     color: '#9a3412', accent: '#fb923c', bg: '#fff7ed', border: '#fdba74' };
+      if (s >= 30) return { label: 'Below Avg',   color: '#991b1b', accent: '#f87171', bg: '#fef2f2', border: '#fca5a5' };
+      return               { label: 'Rough Day',  color: '#7f1d1d', accent: '#991b1b', bg: '#fee2e2', border: '#f87171' };
     }
 
     // 3-state toggle label helper
@@ -3231,15 +3233,8 @@ renderList(sorted);
               },
               ticks: {
                 font: { size: 10 },
-                color: ctx => {
-                  const v = ctx.tick.value;
-                  if (v >= 90) return '#15803d';
-                  if (v >= 75) return '#16a34a';
-                  if (v >= 60) return '#d97706';
-                  if (v >= 45) return '#ea580c';
-                  if (v >= 30) return '#dc2626';
-                  return '#9ca3af';
-                },
+                // Same tiers/colors as scoreStyle() and the Score Reference legend below.
+                color: ctx => scoreStyle(ctx.tick.value).accent,
                 values: [0, 30, 45, 60, 75, 90, 100],
                 callback: v => ({ 100: '100', 90: '90 · Exceptional', 75: '75 · Excellent', 60: '60 · Solid', 45: '45 · Average', 30: '30 · Below Avg', 0: '0' }[v] ?? '')
               }
