@@ -120,6 +120,11 @@
     .hole-toggle.dim  { background: #f9fafb; color: #d1d5db; cursor: default; }
     .hole-toggle.miss { background: #ffedd5; color: #c2410c; }
     .hole-toggle.miss:hover { background: #fed7aa; }
+
+    /* ── Demo / Live mode ── */
+    body.demo-mode .live-only { display: none !important; }
+    #mode-btn-demo, #mode-btn-live { transition: all 0.2s ease; color: #6b7280; }
+    #mode-btn-demo.active, #mode-btn-live.active { background: #0f2044; color: #fff; }
   </style>
 </head>
 <body>
@@ -144,12 +149,23 @@
           🏌 Courses
         </button>
         <button id="addRoundBtn" onclick="showView('add-round')"
-          class="bg-white text-[#0f2044] px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-blue-50 transition shadow-sm">
+          class="live-only bg-white text-[#0f2044] px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-blue-50 transition shadow-sm">
           + Add Round
         </button>
       </div>
     </div>
   </header>
+
+  <!-- MODE BAR (Live vs Demo) -->
+  <div id="mode-bar" class="px-4 py-2" style="border-bottom:1px solid #fde68a; background:#fffbeb;">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <span id="mode-bar-text" class="text-xs font-medium text-amber-800 flex-1"></span>
+      <div class="flex bg-white rounded-full border border-amber-200 p-0.5 flex-shrink-0">
+        <button id="mode-btn-demo" onclick="setAppMode('demo')" class="text-xs px-3 py-1 rounded-full font-semibold">Demo</button>
+        <button id="mode-btn-live" onclick="setAppMode('live')" class="text-xs px-3 py-1 rounded-full font-semibold">Live</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== HOME VIEW ==================== -->
   <div id="view-home" class="view active">
@@ -277,7 +293,7 @@
       <div class="flex items-center justify-between mb-4">
         <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Your Courses</span>
         <button onclick="showCourseEditor(null)"
-          class="text-xs font-semibold text-[#1e3a6e] border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full transition">
+          class="live-only text-xs font-semibold text-[#1e3a6e] border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full transition">
           + Add Course
         </button>
       </div>
@@ -298,7 +314,7 @@
             ⬇ Export Data
           </button>
           <button onclick="document.getElementById('import-file-input').click()"
-            class="flex-1 text-sm font-semibold text-orange-700 border border-orange-200 bg-orange-50 hover:bg-orange-100 px-3 py-2 rounded-xl transition">
+            class="live-only flex-1 text-sm font-semibold text-orange-700 border border-orange-200 bg-orange-50 hover:bg-orange-100 px-3 py-2 rounded-xl transition">
             ⬆ Import Data
           </button>
           <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" onchange="importData(event)">
@@ -807,19 +823,1804 @@
     }
 
     // ============================================================
+    // DEMO DATA — bundled sample rounds/courses for read-only Demo mode.
+    // Same shape as an exportData() backup; works with zero network access.
+    // ============================================================
+const DEMO_DATA = {
+  "rounds": [
+    {
+      "id": "mpbnpcwq8jh8ry2kzxs",
+      "date": "2026-03-30",
+      "handicap": 13.9,
+      "course": "Poplar Creek",
+      "tees": "Gold",
+      "courseRating": 67.6,
+      "slope": 112,
+      "par": 70,
+      "score": 82,
+      "gir": 8,
+      "threePutts": 2,
+      "totalPutts": 36,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": 0,
+      "udOpp": 0,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 3,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 4,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 5,
+          "par": 3,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 7,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 8,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 12,
+          "par": 3,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 13,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 14,
+          "par": 5,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 5,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 17,
+          "par": 3,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 18,
+          "par": 4,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 8,
+      "blowUps": 2,
+      "perfScore": 67
+    },
+    {
+      "id": "mpbo5a0kzeoxv3iuhh8",
+      "date": "2024-12-01",
+      "handicap": 13.5,
+      "course": "Baylands",
+      "tees": "Blue",
+      "courseRating": 69.7,
+      "slope": 120,
+      "par": 72,
+      "score": 81,
+      "gir": 8,
+      "threePutts": 1,
+      "totalPutts": 32,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": 2,
+      "udOpp": 10,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 5,
+          "rel": 1,
+          "putts": 1,
+          "gir": false,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 3,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 4,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 5,
+          "par": 4,
+          "rel": 0,
+          "putts": 1,
+          "gir": false,
+          "fwy": null,
+          "ud": true
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 3,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 7,
+          "par": 4,
+          "rel": -1,
+          "putts": 1,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 8,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": -1,
+          "putts": 1,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 12,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 13,
+          "par": 5,
+          "rel": 0,
+          "putts": 1,
+          "gir": false,
+          "fwy": null,
+          "ud": true
+        },
+        {
+          "hole": 14,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 17,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 18,
+          "par": 5,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 9,
+      "blowUps": 1,
+      "penalties": 1,
+      "perfScore": 81
+    },
+    {
+      "id": "mpbxodk4nmewub44vif",
+      "date": "2026-03-16",
+      "handicap": 13.9,
+      "course": "Baylands",
+      "tees": "White",
+      "courseRating": 66.8,
+      "slope": 113,
+      "par": 72,
+      "score": 84,
+      "gir": 9,
+      "threePutts": 4,
+      "totalPutts": 36,
+      "fairways": 9,
+      "driveableHoles": 13,
+      "udMade": 1,
+      "udOpp": 9,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 2,
+          "putts": 3,
+          "gir": false,
+          "fwy": false,
+          "ud": false
+        },
+        {
+          "hole": 3,
+          "par": 5,
+          "rel": 1,
+          "putts": 1,
+          "gir": false,
+          "fwy": false,
+          "ud": false
+        },
+        {
+          "hole": 4,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 5,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 2,
+          "putts": 2,
+          "gir": false,
+          "fwy": false,
+          "ud": false
+        },
+        {
+          "hole": 7,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 8,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 0,
+          "putts": 0,
+          "gir": false,
+          "fwy": true,
+          "ud": true
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 12,
+          "par": 3,
+          "rel": -1,
+          "putts": 1,
+          "gir": true,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 13,
+          "par": 5,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 14,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 17,
+          "par": 3,
+          "rel": 2,
+          "putts": 3,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 18,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": false,
+          "ud": false
+        }
+      ],
+      "parsOrBetter": 8,
+      "blowUps": 3,
+      "penalties": 3,
+      "perfScore": 57
+    },
+    {
+      "id": "mpc0p9eutpaspue0qc",
+      "date": "2026-02-01",
+      "handicap": 13.8,
+      "course": "Coyote Creek Tournament",
+      "tees": "White",
+      "courseRating": 72,
+      "slope": 131,
+      "par": 72,
+      "score": 97,
+      "gir": 4,
+      "threePutts": 0,
+      "totalPutts": 40,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": 0,
+      "udOpp": 0,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 2,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 3,
+          "par": 5,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 4,
+          "par": 5,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 5,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 7,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 8,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 9,
+          "par": 4,
+          "rel": 3,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 11,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 12,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 13,
+          "par": 4,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 14,
+          "par": 3,
+          "rel": 3,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 15,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 17,
+          "par": 5,
+          "rel": 3,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 18,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 3,
+      "blowUps": 7,
+      "penalties": 2,
+      "perfScore": 39
+    },
+    {
+      "id": "mpc12a1smbzsy3dxcho",
+      "date": "2026-04-06",
+      "handicap": 13.6,
+      "course": "Baylands",
+      "tees": "Blue",
+      "courseRating": 69.7,
+      "slope": 121,
+      "par": 72,
+      "score": 94,
+      "gir": 4,
+      "threePutts": 2,
+      "totalPutts": null,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": 3,
+      "parsOrBetter": null,
+      "blowUps": null,
+      "holes": 18,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 34,
+      "notes": "Very windy"
+    },
+    {
+      "id": "mpc1nd37ixyseemyqaa",
+      "date": "2026-02-09",
+      "handicap": 13.9,
+      "course": "Sharp Park",
+      "tees": "White",
+      "courseRating": 70,
+      "slope": 124,
+      "par": 72,
+      "score": 88,
+      "gir": 4,
+      "threePutts": 6,
+      "totalPutts": 40,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": 0,
+      "udOpp": 0,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 4,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 3,
+          "par": 4,
+          "rel": 2,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 4,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 5,
+          "par": 3,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 7,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 8,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 12,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 13,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 14,
+          "par": 5,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 17,
+          "par": 4,
+          "rel": 1,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 18,
+          "par": 5,
+          "rel": 0,
+          "putts": null,
+          "gir": null,
+          "fwy": null,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 4,
+      "blowUps": 2,
+      "penalties": 2,
+      "perfScore": 60
+    },
+    {
+      "id": "mpc1tkv3w1tm40q5okf",
+      "date": "2025-08-24",
+      "handicap": 13.5,
+      "course": "Old Greenwood",
+      "tees": "2 Trees",
+      "courseRating": 70.7,
+      "slope": 132,
+      "par": 72,
+      "score": 92,
+      "gir": 4,
+      "threePutts": 3,
+      "totalPutts": 33,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": null,
+      "parsOrBetter": 3,
+      "blowUps": 5,
+      "holes": 18,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 51,
+      "notes": "+10 front nine, +10 back nine"
+    },
+    {
+      "id": "mpc1v4kk914k4izet2k",
+      "date": "2025-08-23",
+      "handicap": 13.5,
+      "course": "Gray's Crossing",
+      "tees": "Donner",
+      "courseRating": 68.4,
+      "slope": 125,
+      "par": 72,
+      "score": 84,
+      "gir": 6,
+      "threePutts": 0,
+      "totalPutts": 35,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": null,
+      "parsOrBetter": 8,
+      "blowUps": 0,
+      "holes": 18,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 68,
+      "notes": "+8 front nine, +4 back nine"
+    },
+    {
+      "id": "mpc1wacqn0srx97dxyr",
+      "date": "2025-08-23",
+      "handicap": 13.5,
+      "course": "Coyote Moon",
+      "tees": "White",
+      "courseRating": 69.2,
+      "slope": 130,
+      "par": 72,
+      "score": 87,
+      "gir": 5,
+      "threePutts": 4,
+      "totalPutts": null,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": null,
+      "parsOrBetter": 7,
+      "blowUps": 3,
+      "holes": 18,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 62,
+      "notes": "+8 front nine, +7 back nine"
+    },
+    {
+      "id": "mpdl8ezsxg5p2yjmlw",
+      "date": "2026-05-19",
+      "handicap": 13.3,
+      "course": "Baylands",
+      "tees": "Blue/White",
+      "courseRating": 68.2,
+      "slope": 116,
+      "par": 72,
+      "score": 87,
+      "gir": 8,
+      "threePutts": 2,
+      "totalPutts": 33,
+      "fairways": 10,
+      "driveableHoles": 13,
+      "udMade": 2,
+      "udOpp": 10,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 5,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 3,
+          "par": 5,
+          "rel": 3,
+          "putts": 2,
+          "gir": false,
+          "fwy": false,
+          "ud": null
+        },
+        {
+          "hole": 4,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 5,
+          "par": 4,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 3,
+          "putts": 1,
+          "gir": false,
+          "fwy": false,
+          "ud": null
+        },
+        {
+          "hole": 7,
+          "par": 4,
+          "rel": 0,
+          "putts": 1,
+          "gir": false,
+          "fwy": true,
+          "ud": true
+        },
+        {
+          "hole": 8,
+          "par": 3,
+          "rel": 2,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": 2,
+          "putts": 1,
+          "gir": false,
+          "fwy": false,
+          "ud": false
+        },
+        {
+          "hole": 12,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 13,
+          "par": 5,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 14,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 0,
+          "putts": 1,
+          "gir": false,
+          "fwy": true,
+          "ud": true
+        },
+        {
+          "hole": 17,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 18,
+          "par": 5,
+          "rel": -1,
+          "putts": 1,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 8,
+      "blowUps": 4,
+      "penalties": 5,
+      "perfScore": 50
+    },
+    {
+      "id": "mpdmf0noktc82ria14q",
+      "date": "2025-07-27",
+      "handicap": 13.5,
+      "course": "Half Moon Bay (Ocean)",
+      "tees": "White",
+      "courseRating": 69.1,
+      "slope": 123,
+      "par": 72,
+      "score": 92,
+      "gir": null,
+      "threePutts": 5,
+      "totalPutts": null,
+      "fairways": null,
+      "driveableHoles": null,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": null,
+      "parsOrBetter": 5,
+      "blowUps": null,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 40
+    },
+    {
+      "id": "mqq8c57puu38r2pwkj",
+      "date": "2026-06-22",
+      "handicap": 13.7,
+      "course": "Half Moon Bay (Old)",
+      "tees": "White",
+      "courseRating": 71.5,
+      "slope": 128,
+      "par": 72,
+      "score": 92,
+      "gir": 4,
+      "threePutts": 1,
+      "totalPutts": 34,
+      "fairways": 8,
+      "driveableHoles": 14,
+      "udMade": null,
+      "udOpp": null,
+      "penalties": 2,
+      "parsOrBetter": 6,
+      "blowUps": 7,
+      "holes": 18,
+      "entryMode": "aggregate",
+      "holeData": null,
+      "perfScore": 52,
+      "notes": "Nice front nine (+5 with 6 pars)"
+    },
+    {
+      "id": "mt7vqvkyf9gc9ya8664",
+      "date": "2026-08-24",
+      "handicap": 13.9,
+      "course": "Baylands",
+      "tees": "Blue",
+      "courseRating": 69.7,
+      "slope": 121,
+      "par": 72,
+      "score": 89,
+      "gir": 4,
+      "threePutts": 2,
+      "totalPutts": 35,
+      "fairways": 11,
+      "driveableHoles": 12,
+      "udMade": 1,
+      "udOpp": 14,
+      "holes": 18,
+      "entryMode": "hole-by-hole",
+      "holeData": [
+        {
+          "hole": 1,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 2,
+          "par": 4,
+          "rel": 2,
+          "putts": 3,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 3,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 4,
+          "par": 3,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 5,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 6,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 7,
+          "par": 4,
+          "rel": 2,
+          "putts": 1,
+          "gir": false,
+          "fwy": false,
+          "ud": null
+        },
+        {
+          "hole": 8,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 9,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 10,
+          "par": 4,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 11,
+          "par": 4,
+          "rel": 2,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 12,
+          "par": 3,
+          "rel": 0,
+          "putts": 1,
+          "gir": false,
+          "fwy": null,
+          "ud": true
+        },
+        {
+          "hole": 13,
+          "par": 5,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": false
+        },
+        {
+          "hole": 14,
+          "par": 4,
+          "rel": 2,
+          "putts": 2,
+          "gir": false,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 15,
+          "par": 3,
+          "rel": -1,
+          "putts": 1,
+          "gir": true,
+          "fwy": null,
+          "ud": null
+        },
+        {
+          "hole": 16,
+          "par": 4,
+          "rel": 1,
+          "putts": 3,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        },
+        {
+          "hole": 17,
+          "par": 3,
+          "rel": 1,
+          "putts": 2,
+          "gir": false,
+          "fwy": null,
+          "ud": false
+        },
+        {
+          "hole": 18,
+          "par": 5,
+          "rel": 0,
+          "putts": 2,
+          "gir": true,
+          "fwy": true,
+          "ud": null
+        }
+      ],
+      "parsOrBetter": 4,
+      "blowUps": 4,
+      "penalties": 3,
+      "perfScore": 54,
+      "notes": null
+    }
+  ],
+  "courses": {
+    "Baylands|Blue|18": {
+      "course": "Baylands",
+      "tees": "Blue",
+      "city": "Palo Alto, CA",
+      "courseRating": 69.7,
+      "slope": 121,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        4,
+        3,
+        4,
+        3,
+        5
+      ]
+    },
+    "Baylands|White|18": {
+      "course": "Baylands",
+      "tees": "White",
+      "city": "Palo Alto, CA",
+      "courseRating": 66.8,
+      "slope": 113,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        4,
+        3,
+        4,
+        3,
+        5
+      ]
+    },
+    "Coyote Creek Tournament|White|18": {
+      "course": "Coyote Creek Tournament",
+      "tees": "White",
+      "city": "San Jose, CA",
+      "courseRating": 72,
+      "slope": 131,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        4,
+        3,
+        5,
+        5,
+        3,
+        4,
+        3,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        3,
+        4,
+        4,
+        5,
+        4
+      ]
+    },
+    "Sharp Park|White|18": {
+      "course": "Sharp Park",
+      "tees": "White",
+      "city": "Pacifica, CA",
+      "courseRating": 70,
+      "slope": 124,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        4,
+        3,
+        5,
+        3,
+        4,
+        4,
+        5
+      ]
+    },
+    "Coyote Moon|White|18": {
+      "course": "Coyote Moon",
+      "tees": "White",
+      "city": "Truckee, CA",
+      "courseRating": 69.2,
+      "slope": 130,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        3,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        4
+      ]
+    },
+    "Old Greenwood|2 Trees|18": {
+      "course": "Old Greenwood",
+      "tees": "2 Trees",
+      "city": "Truckee, CA",
+      "courseRating": 70.7,
+      "slope": 132,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        4,
+        5,
+        3,
+        4,
+        4,
+        5,
+        4,
+        3,
+        4,
+        5,
+        4,
+        5,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4
+      ]
+    },
+    "Gray's Crossing|Donner|18": {
+      "course": "Gray's Crossing",
+      "tees": "Donner",
+      "city": "Truckee, CA",
+      "courseRating": 68.4,
+      "slope": 125,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        5,
+        3,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        5,
+        3,
+        4,
+        5
+      ]
+    },
+    "Baylands|Blue/White|18": {
+      "course": "Baylands",
+      "tees": "Blue/White",
+      "city": "Palo Alto, CA",
+      "courseRating": 68.2,
+      "slope": 116,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        4,
+        3,
+        4,
+        3,
+        5
+      ]
+    },
+    "Half Moon Bay (Ocean)|White|18": {
+      "course": "Half Moon Bay (Ocean)",
+      "tees": "White",
+      "city": "Half Moon Bay, CA",
+      "courseRating": 69.1,
+      "slope": 123,
+      "par": 72,
+      "holes": 18,
+      "holePars": null
+    },
+    "Half Moon Bay (Old)|White|18": {
+      "course": "Half Moon Bay (Old)",
+      "tees": "White",
+      "city": "Half Moon Bay",
+      "courseRating": 71.5,
+      "slope": 128,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3,
+        4,
+        4,
+        5,
+        4,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3,
+        4
+      ]
+    },
+    "Poplar Creek|Gold|18": {
+      "course": "Poplar Creek",
+      "tees": "Gold",
+      "city": "San Mateo, CA",
+      "courseRating": 67.6,
+      "slope": 112,
+      "par": null,
+      "holes": 18,
+      "holePars": [
+        5,
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        5,
+        4,
+        4,
+        3,
+        4,
+        5,
+        3,
+        5,
+        3,
+        4
+      ]
+    }
+  },
+  "teeColors": {
+    "2 Trees": "#16a34a",
+    "Donner": "#4ade80",
+    "Blue/White Combo": "#7c3aed",
+    "Blue/White": "#93c5fd"
+  }
+};
+
+    // ============================================================
     // STATE
     // ============================================================
-    let rounds     = JSON.parse(localStorage.getItem('golf_rounds_v1') || '[]');
+    // rounds / courses / teeColors are populated by loadModeData() at init,
+    // from either localStorage (Live) or DEMO_DATA (Demo — the default).
+    let rounds     = [];
     // courses: keyed by "CourseName|Tees", stores rating/slope/holePars
-    let courses    = JSON.parse(localStorage.getItem('golf_courses_v1') || '{}');
+    let courses    = {};
     // teeColors: custom tee name → hex color
-    let teeColors  = JSON.parse(localStorage.getItem('golf_tee_colors_v1') || '{}');
+    let teeColors  = {};
+    let appMode    = localStorage.getItem('golf_mode_v1') || 'demo'; // 'demo' | 'live' — demo is the default
     let activeView = 'home';
     let historyMode = 'list';
     let trendChartInstance = null;
     let trendMetric = 'perf'; // 'perf' | 'score'
     let previousView = 'home';
     let editingRoundId = null;
+    let currentRoundId = null;  // id of the round shown in round-detail view (used to survive a mode switch)
     let entryMode = 'aggregate';   // 'aggregate' | 'hole-by-hole'
     let holeData  = [];            // 18 hole objects (hole-by-hole mode)
     let selectedCourseKey = null;  // key of currently selected saved course
@@ -973,7 +2774,77 @@
       return BUILTIN_TEE_COLORS[tees] || teeColors[tees] || '#6b7280';
     }
     function saveTeeColors() {
+      if (appMode !== 'live') return; // demo mode is read-only — never touches localStorage
       localStorage.setItem('golf_tee_colors_v1', JSON.stringify(teeColors));
+    }
+
+    // ============================================================
+    // APP MODE — Live (localStorage, editable) vs Demo (bundled sample data, read-only)
+    // ============================================================
+    function loadLiveData() {
+      rounds    = JSON.parse(localStorage.getItem('golf_rounds_v1') || '[]');
+      courses   = JSON.parse(localStorage.getItem('golf_courses_v1') || '{}');
+      teeColors = JSON.parse(localStorage.getItem('golf_tee_colors_v1') || '{}');
+    }
+    function loadDemoData() {
+      // Deep-clone so in-memory edits (which are blocked anyway) can never
+      // mutate the DEMO_DATA constant itself.
+      rounds    = JSON.parse(JSON.stringify(DEMO_DATA.rounds));
+      courses   = JSON.parse(JSON.stringify(DEMO_DATA.courses));
+      teeColors = JSON.parse(JSON.stringify(DEMO_DATA.teeColors));
+    }
+    function loadModeData() {
+      if (appMode === 'live') loadLiveData(); else loadDemoData();
+    }
+    function updateModeUI() {
+      document.body.classList.toggle('demo-mode', appMode === 'demo');
+      const demoBtn = document.getElementById('mode-btn-demo');
+      const liveBtn = document.getElementById('mode-btn-live');
+      const text    = document.getElementById('mode-bar-text');
+      const bar     = document.getElementById('mode-bar');
+      demoBtn.classList.toggle('active', appMode === 'demo');
+      liveBtn.classList.toggle('active', appMode === 'live');
+      if (appMode === 'demo') {
+        text.textContent = '🧪 Demo Mode — sample data, read-only';
+        bar.style.background   = '#fffbeb';
+        bar.style.borderBottom = '1px solid #fde68a';
+      } else {
+        text.textContent = '🟢 Live Mode — your saved rounds';
+        bar.style.background   = '#f0fdf4';
+        bar.style.borderBottom = '1px solid #bbf7d0';
+      }
+    }
+    function setAppMode(mode) {
+      if (mode !== 'live' && mode !== 'demo') return;
+      if (mode === appMode) return;
+      appMode = mode;
+      localStorage.setItem('golf_mode_v1', appMode);
+      loadModeData();
+      migrateCourseKeys();
+      migrateCourses();
+      recalcAllRounds();
+      updateModeUI();
+
+      // Stay on the current view when possible — only bounce to Home when
+      // the view depends on data (a specific round) that doesn't exist in
+      // the mode just switched to (round IDs differ between Live and Demo).
+      if (activeView === 'round-detail' && rounds.some(r => r.id === currentRoundId)) {
+        showView('round-detail', currentRoundId);
+      } else if (activeView === 'home' || activeView === 'formula' || activeView === 'courses') {
+        showView(activeView);
+      } else {
+        showView('home');
+      }
+    }
+    // Safety net: mutating functions call this first. Demo's data-changing
+    // UI is already hidden via the .live-only class, but this guards against
+    // any other path (console, stale event handlers, etc.) reaching them.
+    function requireLive(actionLabel) {
+      if (appMode !== 'live') {
+        alert(`You're viewing demo data. Switch to Live mode to ${actionLabel}.`);
+        return false;
+      }
+      return true;
     }
 
     // ============================================================
@@ -1018,6 +2889,7 @@
         addBtn.classList.add('hidden');
         formulaBtn.classList.add('hidden');
         title.textContent = 'Round Details';
+        currentRoundId = roundId;
         renderDetail(roundId);
       } else if (view === 'courses') {
         backBtn.classList.remove('hidden');
@@ -1065,9 +2937,10 @@
       document.getElementById('stat-avg-score-label').textContent = has9HoleRounds ? 'Avg Score (18)' : 'Avg Score';
       document.getElementById('stat-avg-perf').textContent  = avgPerf;
 
-      // Recent trend: avg perf of last 3 vs prior 3
+      // Recent trend: avg perf of last 3 vs prior 3.
+      // Requires 6 rounds so "prior 3" is always actually 3 rounds, matching the tooltip.
       const trendEl = document.getElementById('stat-trend');
-      if (perfRounds.length >= 4) {
+      if (perfRounds.length >= 6) {
         const last3  = perfRounds.slice(0, 3);
         const prior3 = perfRounds.slice(3, 6);
         const avg3   = last3.reduce((s, r) => s + r.perfScore, 0) / last3.length;
@@ -1941,6 +3814,7 @@ renderList(sorted);
 
     function submitRound(e) {
       e.preventDefault();
+      if (!requireLive('add or edit rounds')) return;
       document.getElementById('form-error').classList.add('hidden');
 
       const date     = document.getElementById('f-date').value;
@@ -2461,7 +4335,7 @@ renderList(sorted);
         </div>
 
         <!-- Edit / Delete -->
-        <div class="grid grid-cols-2 gap-3">
+        <div class="live-only grid grid-cols-2 gap-3">
           <button onclick="showEditForm('${round.id}')"
             class="py-3 rounded-2xl text-sm font-semibold text-[#1e3a6e] border-2 border-blue-200 hover:bg-blue-50 transition">
             ✏️ Edit Round
@@ -2568,6 +4442,7 @@ renderList(sorted);
     // DELETE
     // ============================================================
     function deleteRound(id) {
+      if (!requireLive('delete rounds')) return;
       if (!confirm('Delete this round? This cannot be undone.')) return;
       rounds = rounds.filter(r => r.id !== id);
       saveData();
@@ -2578,6 +4453,7 @@ renderList(sorted);
     // PERSISTENCE & HELPERS
     // ============================================================
     function saveData() {
+      if (appMode !== 'live') return; // demo mode is read-only — never touches localStorage
       localStorage.setItem('golf_rounds_v1', JSON.stringify(rounds));
     }
 
@@ -2611,6 +4487,7 @@ renderList(sorted);
 
     function importData(event) {
       const input = event.target;
+      if (!requireLive('import a backup')) { input.value = ''; return; }
       const file = input.files && input.files[0];
       if (!file) return;
 
@@ -2714,6 +4591,7 @@ renderList(sorted);
     }
 
     function saveCoursesData() {
+      if (appMode !== 'live') return; // demo mode is read-only — never touches localStorage
       localStorage.setItem('golf_courses_v1', JSON.stringify(courses));
     }
 
@@ -2916,7 +4794,7 @@ renderList(sorted);
                 </div>
                 <div class="text-xs text-gray-400 pl-5 mt-0.5">${roundCount} round${roundCount !== 1 ? 's' : ''} logged</div>
               </div>
-              <div class="flex gap-2 flex-shrink-0">
+              <div class="live-only flex gap-2 flex-shrink-0">
                 <button onclick="showCourseEditor('${safeKey}')"
                   class="text-xs font-semibold text-[#1e3a6e] border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition">
                   Edit
@@ -2932,6 +4810,7 @@ renderList(sorted);
     }
 
     function deleteCourse(encodedKey) {
+      if (!requireLive('delete courses')) return;
       const key = decodeURIComponent(encodedKey);
       const c   = courses[key];
       if (!c) return;
@@ -3051,6 +4930,7 @@ renderList(sorted);
     }
 
     function saveCourseEdit() {
+      if (!requireLive('save courses')) return;
       const name   = document.getElementById('ce-course').value.trim();
       const city   = document.getElementById('ce-city').value.trim() || null;
       const rating = parseFloat(document.getElementById('ce-rating').value) || null;
@@ -3243,9 +5123,11 @@ renderList(sorted);
     // ============================================================
     // INIT
     // ============================================================
+    loadModeData();     // Demo mode (bundled sample data) unless Live was chosen before
     migrateCourseKeys();
     migrateCourses();
     recalcAllRounds();
+    updateModeUI();
     showView('home');
     </script>
   </body>
